@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Elite Mecatrónica • Los que otros solo imitan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <style>
+    :root {
+      --primary: #00f0ff;
+      --primary-dark: #00b7d4;
+      --accent: #ff00aa;
+      --dark: #0a0f1a;
+      --darker: #05070f;
+      --light: #e0f7ff;
+      --gray: #8899aa;
+    }
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body {
+      font-family: 'Roboto', sans-serif;
+      background: linear-gradient(135deg, var(--darker), #0f1a2a);
+      color: #e0f7ff;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    h1, h2, h3 { font-family: 'Orbitron', sans-serif; font-weight: 700; letter-spacing: 2px; }
+    .container { max-width: 1400px; margin: 0 auto; padding: 0 5%; }
+
+    /* Header Hero */
+    header {
+      min-height: 100vh;
+      background: linear-gradient(rgba(10,15,30,0.85), rgba(5,7,15,0.9)),
+                  url('https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&q=80') center/cover no-repeat fixed;
+      display: flex;
+      align-items: center;
+      text-align: center;
+      position: relative;
+    }
+    .hero-content {
+      animation: fadeInUp 1.5s ease-out;
+    }
+    @keyframes fadeInUp {
+      from { opacity:0; transform:translateY(60px); }
+      to   { opacity:1; transform:translateY(0); }
+    }
+    .glow-text {
+      text-shadow: 0 0 20px var(--primary), 0 0 40px var(--primary-dark);
+      background: linear-gradient(90deg, var(--primary), var(--accent), var(--primary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .btn {
+      display: inline-block;
+      padding: 14px 38px;
+      margin: 20px 12px;
+      background: transparent;
+      border: 2px solid var(--primary);
+      color: var(--primary);
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      border-radius: 50px;
+      transition: all 0.4s;
+      cursor: pointer;
+    }
+    .btn:hover {
+      background: var(--primary);
+      color: var(--dark);
+      box-shadow: 0 0 30px var(--primary);
+      transform: translateY(-4px);
+    }
+    .btn-primary { background: var(--primary); color: var(--dark); border-color: var(--primary); }
+    .btn-primary:hover { background: var(--accent); border-color: var(--accent); color: white; }
+
+    /* Secciones */
+    section { padding: 100px 0; }
+    h2 {
+      font-size: 3.5rem;
+      text-align: center;
+      margin-bottom: 60px;
+      position: relative;
+    }
+    h2::after {
+      content: '';
+      width: 120px;
+      height: 4px;
+      background: linear-gradient(90deg, transparent, var(--primary), transparent);
+      position: absolute;
+      bottom: -20px;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    /* Sobre Nosotros */
+    #about .content {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+    #about img {
+      width: 100%;
+      border-radius: 20px;
+      box-shadow: 0 0 60px rgba(0,240,255,0.25);
+      transform: perspective(1000px) rotateY(8deg);
+      transition: transform 0.6s;
+    }
+    #about img:hover { transform: perspective(1000px) rotateY(-8deg) scale(1.04); }
+
+    /* Fortalezas */
+    .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 40px; }
+    .feature-card {
+      background: rgba(15,25,45,0.6);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(0,240,255,0.2);
+      border-radius: 20px;
+      padding: 40px 30px;
+      text-align: center;
+      transition: all 0.4s;
+    }
+    .feature-card:hover {
+      transform: translateY(-15px);
+      border-color: var(--primary);
+      box-shadow: 0 25px 60px rgba(0,240,255,0.15);
+    }
+    .feature-icon { font-size: 3.5rem; color: var(--primary); margin-bottom: 20px; }
+
+    /* Comparativa */
+    .comparison-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 60px 0;
+      font-size: 1.1rem;
+    }
+    .comparison-table th, .comparison-table td {
+      padding: 18px;
+      text-align: center;
+      border: 1px solid rgba(0,240,255,0.15);
+    }
+    .comparison-table th { background: rgba(0,240,255,0.1); color: var(--primary); }
+    .our { background: rgba(0,240,255,0.08); font-weight: bold; }
+    .competitor { background: rgba(255,0,170,0.05); color: #ccc; }
+
+    /* Stats */
+    .stats { display: flex; justify-content: center; flex-wrap: wrap; gap: 60px; margin: 80px 0; }
+    .stat-item { text-align: center; }
+    .stat-number {
+      font-size: 4.5rem;
+      font-weight: 900;
+      color: var(--primary);
+      text-shadow: 0 0 30px var(--primary-dark);
+    }
+
+    /* Testimonios */
+    .testimonials { display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: 40px; }
+    .quote {
+      background: rgba(15,25,45,0.7);
+      padding: 35px;
+      border-radius: 20px;
+      border-left: 6px solid var(--accent);
+      font-style: italic;
+    }
+
+    footer {
+      background: var(--darker);
+      text-align: center;
+      padding: 60px 20px;
+      border-top: 1px solid rgba(0,240,255,0.1);
+    }
+
+    @media (max-width: 900px) {
+      #about .content { grid-template-columns: 1fr; }
+      h2 { font-size: 2.8rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container hero-content">
+      <h1 class="glow-text" style="font-size:5.5rem; margin-bottom:20px;">ELITE MECATRÓNICA</h1>
+      <p style="font-size:1.6rem; max-width:800px; margin:0 auto 40px;">
+        Los demás tardan meses en fallar lo que nosotros entregamos en semanas… y mejor.
+      </p>
+      <div>
+        <a href="#about" class="btn">Conócenos (y envidia un poco)</a>
+        <a href="#contact" class="btn btn-primary">Contáctanos YA</a>
+      </div>
+    </div>
+  </header>
+
+  <section id="about">
+    <div class="container">
+      <h2>Sobre Nosotros</h2>
+      <div class="content">
+        <div>
+          <img src="https://images.unsplash.com/photo-1581093450021-4a7360e9a6b5?auto=format&fit=crop&q=80&w=800" alt="Equipo élite de mecatrónica en laboratorio high-tech">
+        </div>
+        <div>
+          <p style="font-size:1.3rem; margin-bottom:30px;">
+            Somos el equipo de estudiantes de mecatrónica que <strong>no compite</strong>… <strong>domina</strong>.
+          </p>
+          <p>
+            Mientras la competencia sigue copiando tutoriales de YouTube del 2018, nosotros ya integramos IA, visión computacional y actuadores de última generación en proyectos que dejan boquiabiertos a profesores e industrias por igual.
+          </p>
+          <p style="margin-top:30px; font-weight:bold; color:var(--primary); font-size:1.4rem;">
+            No somos "buenos"… somos el estándar que los demás intentan alcanzar.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="background:rgba(10,20,40,0.4);">
+    <div class="container">
+      <h2>Nuestras Armas Secretas</h2>
+      <div class="features">
+        <div class="feature-card">
+          <i class="fas fa-bolt feature-icon"></i>
+          <h3>Velocidad Implacable</h3>
+          <p>Prototipos funcionales en días. Los demás aún están en la fase "PowerPoint".</p>
+        </div>
+        <div class="feature-card">
+          <i class="fas fa-brain feature-icon"></i>
+          <h3>Inteligencia Real</h3>
+          <p>Incorporamos machine learning donde otros solo usan if-else del siglo pasado.</p>
+        </div>
+        <div class="feature-card">
+          <i class="fas fa-shield-alt feature-icon"></i>
+          <h3>Precisión Quirúrgica</h3>
+          <p>Tolerancias que hacen llorar de emoción a los inspectores de calidad.</p>
+        </div>
+        <div class="feature-card">
+          <i class="fas fa-rocket feature-icon"></i>
+          <h3>Innovación sin Límites</h3>
+          <p>Si no existe… lo inventamos. Simple.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <h2>¿Nosotros vs. La Competencia?</h2>
+      <table class="comparison-table">
+        <tr>
+          <th></th>
+          <th>Nosotros</th>
+          <th>La competencia "normal"</th>
+        </tr>
+        <tr>
+          <td>Tiempo promedio prototipo funcional</td>
+          <td class="our">5–12 días</td>
+          <td class="competitor">4–12 semanas</td>
+        </tr>
+        <tr>
+          <td>Uso de IA / Visión / Control avanzado</td>
+          <td class="our">Siempre integrado</td>
+          <td class="competitor">“¿Eso qué es?”</td>
+        </tr>
+        <tr>
+          <td>Fiabilidad en entornos reales</td>
+          <td class="our">99.4% uptime en pruebas</td>
+          <td class="competitor">Funciona… a veces</td>
+        </tr>
+        <tr>
+          <td>Nivel de "wow" al presentar</td>
+          <td class="our">Jaw-dropping</td>
+          <td class="competitor">Educado aplauso</td>
+        </tr>
+      </table>
+
+      <div class="stats">
+        <div class="stat-item">
+          <div class="stat-number">+240%</div>
+          <p>mejor eficiencia vs promedio</p>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">17</div>
+          <p>proyectos destruyendo límites</p>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">0</div>
+          <p>excusas entregadas</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="background:rgba(10,20,40,0.4);">
+    <div class="container">
+      <h2>Lo que "dicen" de nosotros</h2>
+      <div class="testimonials">
+        <div class="quote">
+          “Estos chicos no hacen proyectos… crean futuros. El nuestro ya cambió.”  
+          <br><strong>— Empresa automotriz (que nos quiere contratar)</strong>
+        </div>
+        <div class="quote">
+          “Intentamos seguirles el ritmo… y nos quedamos sin oxígeno.”  
+          <br><strong>— Equipo rival (anónimamente)</strong>
+        </div>
+        <div class="quote">
+          “La palabra ‘imposible’ desapareció de nuestro vocabulario gracias a ellos.”  
+          <br><strong>— Profesor exigente</strong>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="container" style="text-align:center;">
+      <h2>¿Listo para trabajar con los mejores?</h2>
+      <p style="font-size:1.4rem; margin:40px 0;">
+        No perdamos tiempo. Contáctanos y empecemos a dejar atrás a la competencia… juntos.
+      </p>
+      <a href="mailto:elite.mecatronica@estudiantes.com" class="btn btn-primary" style="font-size:1.5rem; padding:20px 60px;">
+        Escríbenos ahora →
+      </a>
+      <p style="margin-top:60px; color:var(--gray);">
+        Email: elite.mecatronica@estudiantes.com<br>
+        Estamos en Barranquilla… pero conquistamos el mundo.
+      </p>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2026 Elite Mecatrónica • No imitamos tendencias… las creamos.</p>
+  </footer>
+
+</body>
+</html>
